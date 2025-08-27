@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+h3 {
+  @apply font-bold;
+}
+
+.code {
+  @apply bg-black/[.05] dark:bg-white/[.06] font-mono text-emerald-600 px-1 py-0.5 rounded;
+}
