@@ -78,7 +78,16 @@ export default function Home() {
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const request: Options<GetPetByIdData, false> = { path: { petId: 1 } };
-  const queryClient = new QueryClient();
+  const queryClient = new QueryClient({
+    defaultOptions: {
+      hydrate: {
+        deserializeData: JSON.parse,
+      },
+      dehydrate: {
+        serializeData: JSON.stringify,
+      },
+    }}
+  );
 
   await queryClient.prefetchQuery({
     queryKey: ["getPetById", request],
@@ -87,7 +96,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 
   return {
     props: {
-      // state: dehydrate(queryClient)
+      state: dehydrate(queryClient),
     },
   };
 }

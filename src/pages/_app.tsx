@@ -9,7 +9,15 @@ import {
 import { client } from "@/client/client.gen";
 
 export default function App({ Component, pageProps }: AppProps) {
-  const [queryClient] = React.useState(() => new QueryClient());
+  const [queryClient] = React.useState(() => new QueryClient({defaultOptions: {
+      // ...
+      hydrate: {
+        deserializeData: JSON.parse,
+      },
+      dehydrate: {
+        serializeData: JSON.stringify,
+      },
+    },}));
 
   if (typeof window !== "undefined") {
     client.setConfig({
